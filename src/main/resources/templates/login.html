@@ -6,76 +6,81 @@
 
     <style>
 
-        body{
+        body {
+            font-family: system-ui, sans-serif;
+            background: #f4f6f9;
 
-            font-family:system-ui,sans-serif;
-            background:#f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
 
-            display:flex;
-            justify-content:center;
-            align-items:center;
-
-            height:100vh;
-            margin:0;
-
+            height: 100vh;
+            margin: 0;
         }
 
-        .card{
+        .card {
+            background: white;
 
-            background:white;
+            padding: 30px;
 
-            padding:30px;
+            width: 350px;
 
-            width:350px;
+            border-radius: 12px;
 
-            border-radius:12px;
-
-            box-shadow:0 8px 20px rgba(0,0,0,.1);
-
+            box-shadow: 0 8px 20px rgba(0,0,0,.1);
         }
 
-        h2{
-
-            text-align:center;
-
+        h2 {
+            text-align: center;
         }
 
-        input{
+        input {
+            width: 100%;
 
-            width:100%;
+            padding: 10px;
 
-            padding:10px;
+            margin-top: 15px;
 
-            margin-top:15px;
-
-            box-sizing:border-box;
-
+            box-sizing: border-box;
         }
 
-        button{
+        button {
+            width: 100%;
 
-            width:100%;
+            margin-top: 20px;
 
-            margin-top:20px;
+            padding: 12px;
 
-            padding:12px;
+            background: #2563eb;
 
-            background:#2563eb;
+            color: white;
 
-            color:white;
+            border: none;
 
-            border:none;
+            border-radius: 8px;
 
-            border-radius:8px;
-
-            cursor:pointer;
-
+            cursor: pointer;
         }
 
-        button:hover{
+        button:hover {
+            background: #1d4ed8;
+        }
 
-            background:#1d4ed8;
+        .error {
+            color: #dc2626;
+            text-align: center;
+            margin-top: 10px;
+        }
 
+        .success {
+            color: #16a34a;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .switch-link {
+            text-align: center;
+            margin-top: 15px;
         }
 
     </style>
@@ -88,7 +93,15 @@
 
     <h2>Smart Ticket Router</h2>
 
-    <form method="post" action="/login">
+    <p class="error" th:if="${param.error}">Invalid username or password.</p>
+
+    <p class="success" th:if="${param.signup}">Account created. Please log in.</p>
+
+    <p class="success" th:if="${param.logout}">You have been logged out.</p>
+
+    <form th:action="@{/login}" method="post">
+
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
 
         <input
                 type="text"
@@ -96,13 +109,22 @@
                 placeholder="Enter username"
                 required>
 
+        <input
+                type="password"
+                name="password"
+                placeholder="Enter password"
+                required>
+
         <button type="submit">
-
             Login
-
         </button>
 
     </form>
+
+    <p class="switch-link">
+        Don't have an account?
+        <a href="/signup">Sign up</a>
+    </p>
 
 </div>
 
