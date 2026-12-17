@@ -1,5 +1,7 @@
 # Smart Ticket Router
 
+[![CI](https://github.com/MansiNataraj/ticket-router/actions/workflows/ci.yml/badge.svg)](https://github.com/MansiNataraj/ticket-router/actions/workflows/ci.yml)
+
 AI-powered support ticket triage. A user describes an issue in plain language, and the app finds similar past tickets (RAG over Qdrant) and asks an LLM to pick the **category, priority and team**. A permission-based RBAC layer then routes each ticket to the right department dashboard.
 
 ## Features
