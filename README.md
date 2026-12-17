@@ -22,3 +22,12 @@ export LLM_API_KEY=sk-...  DB_USERNAME=postgres  DB_PASSWORD=...
 ./mvnw spring-boot:run
 ```
 Open http://localhost:8080. Migrations and sample data are created on first start.
+
+## Run with Docker
+Starts the app, PostgreSQL and Qdrant together. Only an OpenAI key is needed.
+
+```bash
+export LLM_API_KEY=sk-...
+docker compose up --build
+```
+Open http://localhost:8080.
